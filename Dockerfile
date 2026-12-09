@@ -1,4 +1,4 @@
-FROM golang:1.26.6-bookworm@sha256:116d58cbd88c1297624acc6e967a060012422bacf9930927e23fb719189c6f36 AS builder
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS builder
 
 ARG TARGETARCH
 ARG VAULT_VERSION=2.0.4
@@ -23,7 +23,7 @@ RUN set -eux; \
     go version -m /out/vault | tee /out/vault-buildinfo; \
     grep -F "$(printf '\tdep\tgolang.org/x/crypto\tv%s\t' "${VAULT_X_CRYPTO_VERSION}")" /out/vault-buildinfo
 
-FROM alpine:3.23@sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 ARG VAULT_VERSION=2.0.4
 ARG IMAGE_REVISION=2
